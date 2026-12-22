@@ -53,6 +53,7 @@ function openProblem(p){
     ${p.hints.map((hint,i)=>`<details><summary>Hint ${i+1} · ${['Nudge','Strategy','Edge case'][i]}</summary><p>${hint}</p></details>`).join('')}
     <button class="primary" id="next">Next problem →</button>`);
   $('#next').onclick=()=>shuffle(p);
+  addAiPanel(p);
 }
 function shuffle(current){
   const pool=problems.filter(p=>p!==current);
