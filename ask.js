@@ -1,5 +1,5 @@
-// Address of the hint server in worker/. The button stays hidden while this is empty.
-const HINT_API = '';
+// Address of the hint server in worker/. Empty it to hide the button and stop live hints.
+const HINT_API = 'https://hintforge-hints.ankityadav10103.workers.dev';
 const OCR = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';
 const OCR_HASH = 'sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM';
 let draft = '';
