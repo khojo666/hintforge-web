@@ -50,11 +50,19 @@ function show(html){
 function openProblem(p){
   show(`<span class="tag ${p.difficulty}">${p.difficulty}</span> &nbsp; ${p.topic}
     <h2>${p.title}</h2><p>${p.question}</p><code>${p.example}</code>
-    ${p.hints.map((hint,i)=>`<details><summary>Hint ${i+1} · ${['Nudge','Strategy','Edge case'][i]}</summary><p>${hint}</p></details>`).join('')}
+    ${p.hints.map((hint,i)=>`<details class="hint"><summary${i?' aria-disabled="true"':''}>Hint ${i+1} · ${['Nudge','Strategy','Edge case'][i]}${i?`<small>Open Hint ${i} first</small>`:''}</summary><p>${hint}</p></details>`).join('')}
     <details id="mistakes"><summary>Common mistakes</summary><p>Have an idea? See if it is one of these. They can hint at an approach, so think first.</p>
       ${p.mistakes.map(m=>`<details><summary>${m.idea}</summary><code>${m.example}</code><p>This idea gives <b>${m.gives}</b>. The correct answer is <b>${m.correct}</b>.</p><p>${m.ask}</p></details>`).join('')}</details>
     <button class="primary" id="next">Next problem →</button>`);
   $('#next').onclick=()=>shuffle(p);
+  const summaries=[...document.querySelectorAll('.hint>summary')];
+  summaries.forEach((summary,i)=>summary.onclick=e=>{
+    if(summary.hasAttribute('aria-disabled'))return e.preventDefault();
+    const next=summaries[i+1];
+    if(!next?.hasAttribute('aria-disabled'))return;
+    next.removeAttribute('aria-disabled');
+    next.lastElementChild.remove();
+  });
 }
 function shuffle(current){
   const pool=problems.filter(p=>p!==current);
@@ -74,7 +82,7 @@ $('#topics').onclick=e=>{if(e.target.matches('button')){topic=e.target.textConte
 $('#practice').onclick=()=>reset(false);
 $('#saved').onclick=()=>reset(true);
 $('#random').onclick=()=>shuffle();
-$('#guide').onclick=()=>show('<h2>How it works</h2><p>Choose a problem and try the example first. Open a nudge for a starting point, a strategy for the approach, or an edge case to check your logic. Common mistakes show a small example where a tempting idea fails.</p><p>These hints come from the HintForge catalog. Your saved problems stay in this browser.</p>');
+$('#guide').onclick=()=>show('<h2>How it works</h2><p>Choose a problem and try the example first. Open a nudge for a starting point, a strategy for the approach, or an edge case to check your logic. Hints open in order. Common mistakes show a small example where a tempting idea fails.</p><p>These hints come from the HintForge catalog. Your saved problems stay in this browser.</p>');
 $('#close').onclick=()=>modal.close();
 search.oninput=difficulty.onchange=render;
 render();
